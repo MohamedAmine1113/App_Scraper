@@ -1,16 +1,56 @@
-# React + Vite
+# App Scraper – React-Frontend für Datenextraktion
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Ein Frontend-Projekt zur formularbasierten Anbindung der Apify-API. Die Anwendung führt vom Willkommensbildschirm über die Verbindungsprüfung zur Konfiguration einer Suchanfrage.
 
-Currently, two official plugins are available:
+## Funktionen
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Mehrstufige Benutzerführung mit React Router.
+- Eingabe und Prüfung eines eigenen Apify-API-Tokens.
+- Suchformular mit Suchbegriff, Standort und weiteren Parametern.
+- Asynchroner API-Aufruf mit `fetch` und Behandlung von Fehlern.
+- Verarbeitung der API-Antwort im Frontend; eine vollständige Ergebnisansicht oder ein eigener Backend-Dienst ist nicht nachgewiesen.
 
-## React Compiler
+## Technologien
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Bereich | Technologie |
+|---|---|
+| Frontend | React, JavaScript, JSX |
+| Styling | Tailwind CSS |
+| Routing | React Router DOM |
+| Schnittstelle | Apify API, Fetch API |
+| Entwicklung | Vite, Oxlint, npm |
 
-## Expanding the Oxlint configuration
+## Projektstruktur
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Datei | Aufgabe |
+|---|---|
+| [src/App.jsx](src/App.jsx) | Definition der Routen |
+| [src/pages/Welcom.jsx](src/pages/Welcom.jsx) | Einstieg |
+| [src/pages/Connection.jsx](src/pages/Connection.jsx) | Verbindungsprüfung |
+| [src/pages/Form.jsx](src/pages/Form.jsx) | Suchformular und API-Aufruf |
+| [package.json](package.json) | Abhängigkeiten und Skripte |
+
+## Lokal starten
+
+Voraussetzungen: eine mit der verwendeten Vite-Version kompatible Node.js-Version und npm.
+
+```bash
+git clone https://github.com/MohamedAmine1113/App_Scraper.git
+cd App_Scraper
+npm ci
+npm run dev
+```
+
+Die lokale Adresse zeigt Vite im Terminal an. Weitere Skripte: `npm run build`, `npm run lint`, `npm run preview`.
+
+## Sicherheit und Weiterentwicklung
+
+Der aktuelle Code speichert den API-Token im Browser-Local-Storage. Für einen Produktivbetrieb sollte die Schnittstelle über ein abgesichertes Backend angesprochen werden; Zugangsdaten dürfen nicht im Repository oder in Screenshots veröffentlicht werden. Externe Datenquellen nur im Rahmen ihrer Nutzungsbedingungen und geltender Datenschutzregeln verwenden.
+
+## Projektstatus
+
+Frontend-Prototyp. Die Dokumentation basiert auf den vorhandenen Quelldateien; Build und Live-API wurden bei dieser Überarbeitung nicht ausgeführt.
+
+## Entwickler
+
+Mohamed Amine Bahmane · [GitHub](https://github.com/MohamedAmine1113)
